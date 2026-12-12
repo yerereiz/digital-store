@@ -50,3 +50,10 @@ Edit `email` dan `whatsapp` pada `assets/products.js`. Form Contact Us menggunak
 
 ## Catatan
 Enam produk dan harga masih data demonstrasi. Link CTA kosong agar tidak mengarahkan pembeli ke alamat palsu. Jangan menyimpan informasi rahasia di website statis.
+
+## Perbaikan CTA V3
+Tombol sekarang menerima URL seperti `https://lynk.id/akun`, `http://contoh.com/produk`, atau `lynk.id/akun` (otomatis menjadi HTTPS). URL kosong tetap nonaktif.
+
+**Penting:** Pastikan produk menggunakan properti `cta: [{text:'Beli Sekarang',url:'https://...'}]`, bukan `links: {lynk:'...'}` dari versi 1.
+
+Setelah upload ulang, buka halaman Produk dan lakukan hard refresh (Ctrl+Shift+R). File JS produk sudah menggunakan parameter `?v=3` untuk membantu menghindari cache lama.

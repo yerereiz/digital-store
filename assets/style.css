@@ -2,3 +2,6 @@
 
 /* V2: Gambar produk otomatis, rasio konsisten, dan CTA fleksibel */
 .product-art{position:relative;overflow:hidden}.product-photo{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.product-art .fallback-icon[hidden]{display:none}.shop-links a{overflow-wrap:anywhere;text-align:center}.shop-links a:first-child:not(.disabled){background:#6750e8;color:#fff;border-color:#6750e8}.shop-links a:first-child:not(.disabled):hover{background:#503acb}
+
+/* Perbaikan CTA V3 */
+.shop-links a.enabled{cursor:pointer;pointer-events:auto}.shop-links a.disabled{cursor:not-allowed;pointer-events:none}

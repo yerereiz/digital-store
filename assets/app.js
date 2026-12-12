@@ -28,10 +28,19 @@ if(grid && typeof STORE!=='undefined'){
    (Array.isArray(p.cta)?p.cta:[]).forEach(button=>{
     if(!button || !String(button.text||'').trim())return;
     const a=document.createElement('a');a.textContent=String(button.text).trim();
-    const url=String(button.url||'').trim();
-    let valid=false;try{const parsed=new URL(url);valid=parsed.protocol==='https:' && Boolean(parsed.hostname) && !parsed.username && !parsed.password;}catch(_e){}
-    if(valid){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}
-    else{a.className='disabled';a.title='Link pembelian belum diatur';a.setAttribute('aria-disabled','true');a.tabIndex=-1;}
+    const raw=String(button.url||'').trim();
+    // Terima https://domain, http://domain, atau domain/path tanpa protokol.
+    // Hanya link web yang diizinkan; javascript:, data:, dan protokol lain ditolak.
+    let target='';
+    if(raw){
+     const candidate=/^https?:\/\//i.test(raw)?raw:(!/^[a-z][a-z0-9+.-]*:/i.test(raw)?'https://'+raw:'');
+     try{
+      const parsed=new URL(candidate);
+      if(['https:','http:'].includes(parsed.protocol) && parsed.hostname.includes('.') && !parsed.username && !parsed.password && !/\s/.test(raw)) target=parsed.href;
+     }catch(_e){}
+    }
+    if(target){a.href=target;a.target='_blank';a.rel='noopener noreferrer';a.classList.add('enabled');}
+    else{a.className='disabled';a.title=raw?'URL tidak valid. Gunakan https://domain.com/path':'Link pembelian belum diatur';a.setAttribute('aria-disabled','true');a.tabIndex=-1;}
     links.append(a);
    });
    body.append(tag,title,desc,price,links);card.append(art,body);grid.append(card);
